@@ -1,0 +1,25 @@
+version: "1.0"
+policy_name: "Production Security Gate Policy"
+
+gates:
+  hard_gate:
+    description: "Block PR merge if CRITICAL vulnerabilities are detected"
+    severities:
+      - CRITICAL
+    action: fail
+    exit_code: 1
+
+  soft_gate:
+    description: "Warn and generate report for MEDIUM and LOW vulnerabilities without blocking"
+    severities:
+      - MEDIUM
+      - LOW
+    action: warn
+    exit_code: 0
+
+exceptions:
+  - cve: "CVE-2021-23337"
+    package: "lodash"
+    reason: "Mitigated via input validation; awaiting upstream patch."
+    approved_by: "Security Team"
+    expires_at: "2027-01-20"
