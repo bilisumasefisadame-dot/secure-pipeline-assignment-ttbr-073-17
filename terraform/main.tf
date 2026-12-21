@@ -18,3 +18,20 @@ resource "aws_security_group" "allow_ssh" {
     cidr_blocks = ["10.0.0.0/8"]
   }
 }
+
+resource "aws_instance" "web_server" {
+  ami                    = "ami-0c55b159cbfafe1f0"
+  instance_type          = "t3.micro"
+  vpc_security_group_ids = [aws_security_group.allow_ssh.id]
+  ebs_optimized          = true
+  monitoring             = true
+
+  root_block_device {
+    encrypted = true
+  }
+
+  metadata_options {
+    http_tokens   = "required"
+    http_endpoint = "enabled"
+  }
+}
