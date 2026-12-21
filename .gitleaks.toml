@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "aws-access-token-assignment"
+description = "Detected hardcoded AWS Access Key ID"
+regex = '''AKIA[0-9A-Z]{16}'''

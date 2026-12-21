@@ -1,0 +1,15 @@
+name: Security Pipeline
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  gitleaks:
+    name: Secret Scanning (Gitleaks)
+    runs-on: ubuntu-latest
+    container:
+      image: zricethezav/gitleaks:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gitleaks detect --source . --no-git --config .gitleaks.toml --verbose --exit-code 1
